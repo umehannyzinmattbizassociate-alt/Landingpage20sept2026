@@ -29,7 +29,7 @@ h1{font-size:clamp(42px,6vw,72px);line-height:1.03;letter-spacing:-2px;margin-bo
 .panel h2{font-size:24px;margin-bottom:18px}
 .check{display:flex;gap:10px;padding:10px 0;color:#e2e8f0}
 .check b{color:#25d366}
-.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0}
+.countdown-label{display:block;color:#25d366;font-size:13px;font-weight:800;letter-spacing:1.5px;margin:24px 0 10px}.countdown{display:grid!important;visibility:visible!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 26px;width:100%;min-height:76px}.time{display:block!important;visibility:visible!important}
 .time{background:rgba(255,255,255,.07);border-radius:15px;padding:13px 8px;text-align:center}
 .time strong{display:block;font-size:28px;line-height:1.1}
 .time small{color:#94a3b8}
@@ -80,7 +80,8 @@ h1{letter-spacing:-1.2px}
       <div class="badge">🔥 FREE LIVE WEBINAR</div>
       <h1>Master <span class="highlight">AI Digital Marketing</span> and Build Your Career</h1>
       <p class="lead">Join India's Practical AI Digital Marketing Training and learn Website Development, Canva, AI Tools, Meta Ads, SEO, Google Analytics, Content Creation &amp; Real Projects.</p>
-      <div class="countdown" aria-label="Countdown to webinar">
+      <div class="countdown-label">WEBINAR STARTS IN</div>
+      <div class="countdown" id="webinar-countdown" role="timer" aria-label="Countdown to webinar">
         <div class="time"><strong id="days">00</strong><small>Days</small></div>
         <div class="time"><strong id="hours">00</strong><small>Hours</small></div>
         <div class="time"><strong id="minutes">00</strong><small>Minutes</small></div>
@@ -129,21 +130,29 @@ h1{letter-spacing:-1.2px}
 </section>
 <footer>© 2026 Zinmatt • AI Digital Marketing Training</footer>
 <script>
-const target = new Date("January 3, 2027 11:00:00 GMT+0530").getTime();
-const countdown = document.querySelector(".countdown");
-function updateCountdown() {
-  const distance = target - Date.now();
-  if (distance <= 0) {
-    countdown.innerHTML = "<strong style='grid-column:1/-1;text-align:center;font-size:24px'>Webinar time has arrived!</strong>";
-    return;
+(() => {
+  const target = new Date("January 3, 2027 11:00:00 GMT+0530").getTime();
+  const countdown = document.getElementById("webinar-countdown");
+  if (!countdown) return;
+  function updateCountdown() {
+    const distance = target - Date.now();
+    if (distance <= 0) {
+      countdown.innerHTML = "<strong style='grid-column:1/-1;text-align:center;font-size:24px'>Webinar time has arrived!</strong>";
+      return;
+    }
+    const days = document.getElementById("days");
+    const hours = document.getElementById("hours");
+    const minutes = document.getElementById("minutes");
+    const seconds = document.getElementById("seconds");
+    if (!days || !hours || !minutes || !seconds) return;
+    days.textContent = Math.floor(distance / 86400000);
+    hours.textContent = Math.floor((distance % 86400000) / 3600000);
+    minutes.textContent = Math.floor((distance % 3600000) / 60000);
+    seconds.textContent = Math.floor((distance % 60000) / 1000);
   }
-  document.getElementById("days").textContent = Math.floor(distance / 86400000);
-  document.getElementById("hours").textContent = Math.floor((distance % 86400000) / 3600000);
-  document.getElementById("minutes").textContent = Math.floor((distance % 3600000) / 60000);
-  document.getElementById("seconds").textContent = Math.floor((distance % 60000) / 1000);
-}
-updateCountdown();
-setInterval(updateCountdown, 1000);
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+})();
 </script>
 </body>
 </html>
